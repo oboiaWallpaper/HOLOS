@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>HOLOS — AR Commerce Prototype</title>
+
+  <!-- Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <!-- Design Tokens -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+</head>
+<body>
+  <!-- App mounts here -->
+  <div id="app"></div>
+
+  <!-- Dev log panel (toggleable) -->
+  <button class="log-toggle" id="log-toggle" aria-label="toggle logs" title="View log">LOG</button>
+  <div class="log-panel" id="log-panel" aria-hidden="true"></div>
+
+  <!-- Core scripts (load order matters) -->
+  <script src="scripts/logger.js"></script>
+  <script src="scripts/icons.js"></script>
+  <script src="scripts/state.js"></script>
+  <script src="scripts/router.js"></script>
+
+  <!-- Screen modules -->
+  <script src="screens/launcher.js"></script>
+
+  <!-- Shopkeeper -->
+  <script src="screens/shopkeeper/home.js"></script>
+  <script src="screens/shopkeeper/add-category.js"></script>
+  <script src="screens/shopkeeper/add-name.js"></script>
+  <script src="screens/shopkeeper/add-briefing.js"></script>
+  <script src="screens/shopkeeper/add-capture.js"></script>
+  <script src="screens/shopkeeper/add-confirm.js"></script>
+  <script src="screens/shopkeeper/add-review.js"></script>
+  <script src="screens/shopkeeper/add-price.js"></script>
+  <script src="screens/shopkeeper/add-submit.js"></script>
+  <script src="screens/shopkeeper/product-detail.js"></script>
+  <script src="screens/shopkeeper/qr-center.js"></script>
+  <script src="screens/shopkeeper/analytics.js"></script>
+  <script src="screens/shopkeeper/settings.js"></script>
+  <script src="screens/shopkeeper/billing.js"></script>
+
+  <!-- Customer -->
+  <script src="screens/customer/browse.js"></script>
+  <script src="screens/customer/product.js"></script>
+  <script src="screens/customer/room-ar.js"></script>
+  <script src="screens/customer/tryon.js"></script>
+
+  <!-- Admin -->
+  <script src="screens/admin/home.js"></script>
+  <script src="screens/admin/shops.js"></script>
+  <script src="screens/admin/quality.js"></script>
+  <script src="screens/admin/pipeline.js"></script>
+  <script src="screens/admin/subscriptions.js"></script>
+  <script src="screens/admin/flags.js"></script>
+
+  <!-- Bootstrap -->
+  <script>
+    (function bootstrap() {
+      log('Boot', 'HOLOS prototype starting');
+
+      // Wire log toggle
+      const toggle = document.getElementById('log-toggle');
+      const panel = document.getElementById('log-panel');
+      toggle.addEventListener('click', () => {
+        const open = panel.classList.toggle('open');
+        panel.setAttribute('aria-hidden', !open);
+        log('Boot', `log panel ${open ? 'opened' : 'closed'}`);
+      });
+
+      // Init router
+      Router.init(document.getElementById('app'));
+
+      log('Boot', 'ready');
+    })();
+  </script>
+</body>
+</html>
